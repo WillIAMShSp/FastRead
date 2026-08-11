@@ -3,6 +3,7 @@ export default function App({ createNotebook }) {
     <>
       <div>
         <h1>Hi!</h1>
+
         <button
           onClick={() => {
             createNotebook();
