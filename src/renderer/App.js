@@ -1,16 +1,24 @@
+import React from "react";
+import useTextInputModal from "../Components/TextInputModal";
 export default function App({ createNotebook }) {
+  const { confirm, TextInputModal } = useTextInputModal();
+
+  const handleCreate = async () => {
+    const notebookName = await confirm(
+      "Please insert the name of your new notebook",
+    );
+    if (notebookName) {
+      createNotebook(notebookName);
+    }
+  };
+
   return (
     <>
       <div>
         <h1>Hi!</h1>
 
-        <button
-          onClick={() => {
-            createNotebook();
-          }}
-        >
-          Create Notebook
-        </button>
+        <button onClick={handleCreate}>Create Notebook</button>
+        <TextInputModal></TextInputModal>
       </div>
     </>
   );

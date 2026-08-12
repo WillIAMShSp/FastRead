@@ -1,9 +1,8 @@
-import { atom } from "jotai";
-
 const initialModalState = {
   isOpen: false,
   message: "",
-  input: "Untitled",
+  input: "",
+  resolve: null,
 };
 
-export const TextInputModalData = atom(initialModalState);
+export const TextInputModalData = initialModalState;

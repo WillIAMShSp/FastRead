@@ -1,11 +1,11 @@
 const fs = require("fs");
 const path = require("path");
 
-const createNotebook = () => {
+const createNotebook = (name) => {
   console.log("Creating a notebook");
 
   fs.writeFileSync(
-    path.join(__dirname, "../../../res/Notebook1.txt"),
+    path.join(__dirname, `../../../res/${name}.json`),
     "Hello",
     {},
   );

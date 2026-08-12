@@ -1,5 +1,5 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("filesystem", {
-  createNotebook: () => ipcRenderer.invoke("create-notebook"),
+  createNotebook: (name) => ipcRenderer.invoke("create-notebook", name),
 });
