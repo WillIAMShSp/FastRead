@@ -20,12 +20,8 @@ const createWindow = () => {
   }
 };
 
-ipcMain.handle("create-notebook", (event) => {
-  if (event.name) {
-    Notebook.createNotebook(event.name);
-  } else {
-    console.log(nope);
-  }
+ipcMain.handle("create-notebook", (event, name) => {
+  Notebook.createNotebook(name);
 });
 
 app.whenReady().then(() => {

@@ -6,7 +6,7 @@ const createNotebook = (name) => {
 
   fs.writeFileSync(
     path.join(__dirname, `../../../res/${name}.json`),
-    "Hello",
+    JSON.stringify({}),
     {},
   );
 };

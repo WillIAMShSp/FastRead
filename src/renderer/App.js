@@ -7,8 +7,9 @@ export default function App({ createNotebook }) {
     const notebookName = await confirm(
       "Please insert the name of your new notebook",
     );
+    console.log(notebookName, " notebook should be created");
     if (notebookName) {
-      createNotebook(notebookName);
+      await window.filesystem.createNotebook(notebookName);
     }
   };
 
@@ -18,7 +19,7 @@ export default function App({ createNotebook }) {
         <h1>Hi!</h1>
 
         <button onClick={handleCreate}>Create Notebook</button>
-        <TextInputModal></TextInputModal>
+        {TextInputModal}
       </div>
     </>
   );
