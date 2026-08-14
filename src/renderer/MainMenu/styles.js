@@ -1,0 +1,50 @@
+export const mainMenuStyles = {
+  container: {
+    width: "100vw",
+    height: "100vh",
+    padding: "2rem",
+    backgroundColor: "#272527",
+    color: "#ffffff",
+    fontFamily:
+      '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+    overflow: "hidden",
+    position: "relative",
+  },
+  header: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    maxWidth: "1000px",
+    margin: "0 auto",
+    paddingBottom: "1.5rem",
+    borderBottom: "1px solid #002c72",
+  },
+  title: {
+    fontSize: "2.25rem",
+    fontWeight: "800",
+    letterSpacing: "-0.025em",
+    background: "linear-gradient(135deg, #ffffff 0%, #747475 100%)",
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+    margin: 0,
+  },
+  button: {
+    position: "fixed",
+    top: "2.4rem",
+    right: "1.5rem",
+    zIndex: 10,
+
+    background: "#5603ad",
+    color: "#ffffff",
+    fontWeight: "600",
+    fontSize: "0.95rem",
+    padding: "0.75rem 1.25rem",
+    borderRadius: "8px",
+    cursor: "pointer",
+
+    border: "none",
+    outline: "none",
+    WebkitAppearance: "none",
+    boxSizing: "border-box",
+  },
+};

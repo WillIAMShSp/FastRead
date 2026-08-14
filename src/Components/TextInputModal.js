@@ -54,23 +54,26 @@ const TextInputModal = ({ modalData, onClose, onTextChanged }) => {
       <div className="Underlay" style={underlayStyle}>
         <div className="ModalBody" style={modalStyle}>
           <p>{modalData.message}</p>
-          <div className="TextBar">
-            <input
-              type="text"
-              value={modalData.input}
-              onChange={onTextChanged}
-              placeholder="Untitled"
-            />
+          <div className="IOContainer" style={ioContainerStyle}>
+            <div className="TextBar" style={textBarStyle}>
+              <input
+                style={inputStyle}
+                type="text"
+                value={modalData.input}
+                onChange={onTextChanged}
+                placeholder="Untitled"
+              />
+            </div>
+            <button
+              className="submitButton"
+              onClick={() => {
+                onClose(modalData.input);
+              }}
+              style={buttonStyle}
+            >
+              Confirm
+            </button>
           </div>
-          <button
-            className="submitButton"
-            onClick={() => {
-              onClose(modalData.input);
-            }}
-            style={buttonStyle}
-          >
-            Set
-          </button>
         </div>
       </div>
     </>
@@ -91,16 +94,45 @@ const underlayStyle = {
 };
 
 const modalStyle = {
-  background: "#fff",
+  background: "#0A0A0A",
+  border: "1.5px solid #FFFFFF",
+  fontSize: "1.5rem",
   padding: "20px",
   borderRadius: "8px",
   minWidth: "300px",
-  boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+  boxShadow: "0 2px 10px rgba(0,0,0,0.5), 0 0 20px rgba(255, 255, 255, 0.5)",
+  alignItems: "center",
+  justifyContent: "center",
+};
+
+const ioContainerStyle = {
+  display: "flex",
+  gap: "8px",
+  alignItems: "center",
 };
 
 const buttonStyle = {
   display: "flex",
-  justifyContent: "flex-end",
+  alignItems: "center",
+  justifyContent: "center",
   gap: "10px",
-  marginTop: "20px",
+  borderRadius: "8px",
+  width: "10rem",
+  height: "3rem",
+  flexShrink: 0,
+};
+
+const textBarStyle = {
+  flex: 1,
+};
+
+const inputStyle = {
+  background: "#0A0A0A",
+  borderRadius: "8px",
+  borderColor: "#ffffff",
+  padding: "16px",
+  color: "#ffffff",
+  width: "100%",
+  height: "3rem",
+  boxSizing: "border-box",
 };
