@@ -11,8 +11,14 @@ contextBridge.exposeInMainWorld("filesystem", {
     ipcRenderer.invoke("read-notebook", name, folderPath),
   deleteNotebook: (name, folderPath) =>
     ipcRenderer.invoke("delete-notebook", name, folderPath),
-  writeNotebookData: (name, data, folderPath) =>
-    ipcRenderer.invoke("write-notebook-data", name, data, folderPath),
+  writeNotebookData: (name, data, folderPath, sourcePdf) =>
+    ipcRenderer.invoke(
+      "write-notebook-data",
+      name,
+      data,
+      folderPath,
+      sourcePdf,
+    ),
   // Electron no longer exposes File.path in the renderer; resolve it in the
   // preload script where webUtils is available.
   getPathForFile: (file) => webUtils.getPathForFile(file),

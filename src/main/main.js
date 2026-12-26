@@ -40,10 +40,13 @@ const registerIpcHandlers = () => {
     return Notebook.deleteNotebook(name, folderPath);
   });
 
-  ipcMain.handle("write-notebook-data", (event, name, data, folderPath) => {
-    Notebook.writeNotebookData(name, data, folderPath);
-    return true;
-  });
+  ipcMain.handle(
+    "write-notebook-data",
+    (event, name, data, folderPath, sourcePdf) => {
+      Notebook.writeNotebookData(name, data, folderPath, sourcePdf);
+      return true;
+    },
+  );
 
   // IPC handler for performing OCR on a PDF and returning the extracted text.
   ipcMain.handle("parse-pdf", async (event, pdfPath) => {
