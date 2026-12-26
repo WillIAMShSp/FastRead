@@ -2,6 +2,10 @@
 
 FastRead is an Electron desktop app for speed-reading PDFs. It extracts text from a PDF with OCR, shows a page-thumbnail preview in a side panel, and presents the extracted text one word at a time in RSVP (Rapid Serial Visual Presentation) mode.
 
+## About This Project
+
+This project was built as a hands-on sandbox experience to practice orchestrating AI towards a useful, usable, and polished goal, as well as testing the capabilities of Local AI agents with limited compute.
+
 ## Features
 
 - Create, open, and delete notebooks stored as JSON files
